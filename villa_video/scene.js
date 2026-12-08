@@ -963,8 +963,9 @@ window.setCam = (px, py, h, tx, ty, th, fov = 40, lift = 1) => {
 };
 window.exportGLB = () => new Promise(res => {
   const root = new THREE.Group(); const names = new Map(Object.entries(M).map(([k, v]) => [v, k]));
-  scene.traverse(o => { if (o.isMesh && o.geometry && o.material !== M.sky && !o.isSky) { const c = o.clone(); c.material = o.material.clone(); c.material.name = names.get(o.material) || 'mat'; c.position.copy(o.getWorldPosition(new THREE.Vector3())); root.add(c); } });
+  scene.traverse(o => { if (o.isMesh && o.geometry && o.material !== M.sky && !o.isSky) { const c = o.clone(); c.material = o.material.clone(); c.material.name = names.get(o.material) || 'mat'; c.name = (o.parent === meshes.roof ? 'ROOF_' : 'MAIN_') + c.material.name; c.position.copy(o.getWorldPosition(new THREE.Vector3())); root.add(c); } });
   new GLTFExporter().parse(root, buf => { const b = new Uint8Array(buf); let bin = ''; for (let i = 0; i < b.length; i += 8192) bin += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); res(btoa(bin)); }, e => res('ERR' + e), { binary: true });
 });
+window.track = (fps) => { const out = []; for (let i = 0; i < TOTAL * fps; i++) { const t = i / fps; const q = poseAt(t); out.push({ t, p: [q.p.x, q.p.y, q.p.z], l: [q.l.x, q.l.y, q.l.z], fov: q.fov }); } return out; };
 window.setT = setT; window.TOTAL = TOTAL; window.ready = true;
 setT(0);
