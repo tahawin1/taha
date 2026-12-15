@@ -1,0 +1,15 @@
+# robots.txt (déjà correct chez vous). Ajoutez seulement :
+Disallow: /admin
+Disallow: /*?utm_
+
+# sitemap.xml : mettez à jour <lastmod> à chaque modification, puis soumettez-le dans
+# Google Search Console > Sitemaps.
+
+# ---- CHECKLIST (hors code) ----
+# 1. Google Search Console + Bing Webmaster : vérifier le site, soumettre le sitemap.
+# 2. Google Business Profile (Casablanca) : catégorie "Web designer", même NAP que le site.
+# 3. Pages ville : contenu unique par page (Rabat, Marrakech, Fès, Tanger, Agadir).
+# 4. Avis clients + témoignages sur la page (balise Review si vrais avis).
+# 5. Blog : 1 article/semaine ("prix site web Maroc", "site vitrine vs e-commerce").
+# 6. Backlinks : annuaires marocains, partenaires, clients (lien "Site réalisé par Najah Web").
+# 7. Mesurer : PageSpeed Insights, objectif LCP < 2,5 s, mobile > 90.
