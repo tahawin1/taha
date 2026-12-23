@@ -32,12 +32,17 @@
       <p class="intro">Choisissez votre bracelet, confirmez sur WhatsApp. Vous avez de l'or à vendre ? Envoyez-nous les détails.</p>
       <p><a class="btn" href="#collection">Acheter</a> <a class="btn ligne" href="#vendre">Vendre mon or</a></p>
     </div>
-    <div class="scene" id="scene"><canvas id="bague3d" aria-label="Bague en or en rotation" role="img"></canvas></div>
+    <div class="vitrine">
+      <div class="scene" id="scene"><canvas aria-label="Bijoux en or en 3D" role="img"></canvas></div>
+      <p class="nom3d" id="nom3d" aria-hidden="true"></p>
+      <div class="modeles3d" id="modeles3d"></div>
+    </div>
   </section>
 
   <section id="collection">
     <h2>Nos bracelets</h2>
-    <label class="recherche"><span class="skip">Rechercher</span><input id="recherche" type="search" placeholder="Rechercher un modèle ou une référence (ex. GR4253)"></label>
+    <p class="centre note">Images : illustrations 3D des styles. La photo, le poids et le prix du bijou vous sont envoyés sur WhatsApp avant confirmation.</p>
+    <label class="recherche"><span class="skip">Rechercher</span><input id="recherche" type="search" placeholder="Rechercher un modèle ou une référence"></label>
     <div class="filtres" id="types"></div>
     <p id="resume" aria-live="polite"></p>
     <div class="grille" id="grille"></div>
@@ -104,6 +109,7 @@
 <script src="config.js"></script>
 <script src="produits.js"></script>
 <script src="app.js"></script>
+<script src="bijoux3d.js"></script>
 <script src="effets.js"></script>
 </body>
 </html>

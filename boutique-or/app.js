@@ -8,14 +8,13 @@ const simple = t => t.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCas
 const DEGRADE = `<defs><linearGradient id="or"><stop stop-color="#8a6418"/><stop offset=".5" stop-color="#fff0b8"/><stop offset="1" stop-color="#8a6418"/></linearGradient></defs>`;
 const DESSINS = { bague: `<circle cx="100" cy="85" r="38" fill="none" stroke="url(#or)" stroke-width="9"/>` };
 
-// produits.js : [identifiant, nom, référence, [[début, fin de l'adresse photo], ...]]
+// produits.js : [identifiant, nom, référence, [photos]]
 const produits = CATALOGUE.map(([id, nom, ref, photos]) => ({ id, nom, ref, photos }));
 const parId = new Map(produits.map(p => [p.id, p]));
-const photo = (p, i = 0, taille = "large_default") => encodeURI(`${p.photos[i][0]}-${taille}${p.photos[i][1]}`);
-const image = (p, i, taille) => `<img src="${photo(p, i, taille)}" alt="${echap(p.nom)}" loading="lazy">`;
+const image = (p, i = 0) => `<img src="${p.photos[i]}" alt="${echap(p.nom)} (illustration)" loading="lazy">`;
 
-const TYPES = { "": "Tous", gourmette: "Gourmettes", jonc: "Joncs", chaine: "Chaînes", bebe: "Bébé et enfant" };
-const MOTS = { gourmette: /gourmette/, jonc: /jonc/, chaine: /chaine/, bebe: /bebe|enfant/ };
+const TYPES = { "": "Tous", jonc: "Joncs", gourmette: "Gourmettes", bracelet: "Bracelets" };
+const MOTS = { jonc: /jonc/, gourmette: /gourmette/, bracelet: /bracelet/ };
 let type = "", nombre = 24;
 
 function afficher() {
@@ -46,7 +45,7 @@ function afficher() {
 function ouvrirFiche(p) {
   $("#ficheContenu").dataset.id = p.id;
   $("#ficheContenu").innerHTML = `
-    <div><div class="grand" id="grand">${image(p, 0, "thickbox_default")}</div>
+    <div><div class="grand" id="grand">${image(p, 0)}</div>
       <div class="vignettes">${p.photos.length > 1 ? p.photos.map((_, i) => `<button data-vue="${i}" aria-label="Photo ${i + 1}">${image(p, i)}</button>`).join("") : ""}</div></div>
     <div><p class="surtitre">Or 18 carats</p><h2>${echap(p.nom)}</h2><p>Référence : ${echap(p.ref)}</p>
       <p class="prix">Prix sur demande</p>
@@ -85,7 +84,7 @@ document.addEventListener("click", e => {
   if (!d) return;
   if (d.type !== undefined) { type = d.type; nombre = 24; afficher(); }
   if (d.fiche) ouvrirFiche(parId.get(Number(d.fiche)));
-  if (d.vue) $("#grand").innerHTML = image(parId.get(Number($("#ficheContenu").dataset.id)), Number(d.vue), "thickbox_default");
+  if (d.vue) $("#grand").innerHTML = image(parId.get(Number($("#ficheContenu").dataset.id)), Number(d.vue));
   if (d.ajout) { panier.push(Number(d.ajout)); majPanier(); $("#fiche").close(); $("#panier").showModal(); }
   if (d.retrait) { panier.splice(Number(d.retrait), 1); majPanier(); }
 });

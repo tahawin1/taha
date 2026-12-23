@@ -1,2 +1,2 @@
-// Catalogue : [identifiant, nom, référence, [[début, fin de l'adresse photo], ...]]
-const CATALOGUE = [];
+// Catalogue : [identifiant, nom, référence, [photos]] — illustrations 3D à remplacer par vos photos
+const CATALOGUE = [[1,"Jonc serti","DD-01",["photos/jonc-serti-1.webp","photos/jonc-serti-2.webp"]],[2,"Jonc lisse","DD-02",["photos/jonc-lisse-1.webp","photos/jonc-lisse-2.webp"]],[3,"Jonc torsadé","DD-03",["photos/jonc-torsade-1.webp","photos/jonc-torsade-2.webp"]],[4,"Gourmette maille forçat","DD-04",["photos/gourmette-1.webp","photos/gourmette-2.webp"]],[5,"Gourmette grosses mailles","DD-05",["photos/grosse-maille-1.webp","photos/grosse-maille-2.webp"]],[6,"Bracelet boules d'or","DD-06",["photos/perles-1.webp","photos/perles-2.webp"]],[7,"Jonc trois rangs","DD-07",["photos/triple-1.webp","photos/triple-2.webp"]],[8,"Bracelet fil et pierres","DD-08",["photos/pierres-1.webp","photos/pierres-2.webp"]]];
