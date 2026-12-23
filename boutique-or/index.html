@@ -3,109 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide cadeau – Bijoux en or 18 carats</title>
-<meta name="description" content="Trouvez le bijou en or à offrir, par destinataire et par budget.">
+<title>Bracelets en or 18 carats – Achat et vente</title>
+<meta name="description" content="Bracelets et gourmettes en or 18 carats. Commandez ou vendez votre or sur WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<div class="bandeau">Livraison <span data-shop="livraison"></span> · Paiement à la livraison</div>
+<div class="bandeau">Or 18 carats · Commandes confirmées sur WhatsApp au <span data-shop="telephone"></span></div>
 
 <header>
   <a class="logo" href="#" data-shop="nom"></a>
   <nav>
-    <a href="#quiz">Trouver mon bijou</a>
-    <a href="#collection">Collection</a>
-    <a href="#infos">Infos pratiques</a>
+    <a href="#collection">Bracelets</a>
+    <a href="#vendre">Vendre mon or</a>
+    <a href="#commander-comment">Comment commander</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <button id="ouvrirPanier" class="btn ligne">Panier (<span id="compte">0</span>)</button>
+  <button id="ouvrirPanier" class="btn ligne" hidden>Panier (<span id="compte">0</span>)</button>
 </header>
 
 <main id="contenu">
   <section class="hero">
     <div class="hero-texte">
-      <p class="surtitre">Or 18 carats · 750/1000</p>
+      <p class="surtitre">Achat et vente d'or · 18 carats</p>
       <h1>L'éclat qui<br><em>se transmet</em></h1>
-      <p class="intro">Des bijoux en or à offrir, à porter, à garder. Choisissez selon la personne et votre budget.</p>
-      <p><a class="btn" href="#collection">Découvrir la collection</a> <a class="btn ligne" href="#quiz">Trouver mon bijou</a></p>
+      <p class="intro">Choisissez votre bracelet, confirmez sur WhatsApp. Vous avez de l'or à vendre ? Envoyez-nous les détails.</p>
+      <p><a class="btn" href="#collection">Acheter</a> <a class="btn ligne" href="#vendre">Vendre mon or</a></p>
     </div>
     <div class="scene" id="scene"><canvas id="bague3d" aria-label="Bague en or en rotation" role="img"></canvas></div>
   </section>
 
-  <div class="defile" aria-hidden="true"><div>
-    <span>Or 18 carats</span><span>Gravure</span><span>Écrin cadeau</span><span>Paiement à la livraison</span>
-    <span>Or 18 carats</span><span>Gravure</span><span>Écrin cadeau</span><span>Paiement à la livraison</span>
-  </div></div>
-
-  <section class="univers" id="univers">
-    <button data-univers="bague"><b>Bagues</b><small>Promesses</small></button>
-    <button data-univers="collier"><b>Colliers</b><small>Lumière</small></button>
-    <button data-univers="bracelet"><b>Bracelets</b><small>Héritage</small></button>
-    <button data-univers="boucles"><b>Boucles</b><small>Élégance</small></button>
-  </section>
-
-  <section id="quiz" class="carte">
-    <h2>Pas d'idée ? Deux questions suffisent</h2>
-    <form id="formQuiz">
-      <label>C'est pour
-        <select name="pour">
-          <option value="elle">Ma partenaire</option>
-          <option value="maman">Ma mère</option>
-          <option value="amie">Une amie ou une sœur</option>
-          <option value="lui">Un homme</option>
-        </select>
-      </label>
-      <label>Mon budget
-        <select name="budget">
-          <option value="0-2000">Moins de 2 000 DH</option>
-          <option value="2000-5000">2 000 à 5 000 DH</option>
-          <option value="5000-999999">Plus de 5 000 DH</option>
-        </select>
-      </label>
-      <button class="btn">Voir les suggestions</button>
-    </form>
-  </section>
-
   <section id="collection">
-    <h2>La collection</h2>
-    <div class="filtres" id="budgets"></div>
+    <h2>Nos bracelets</h2>
+    <label class="recherche"><span class="skip">Rechercher</span><input id="recherche" type="search" placeholder="Rechercher un modèle ou une référence (ex. GR4253)"></label>
     <div class="filtres" id="types"></div>
     <p id="resume" aria-live="polite"></p>
     <div class="grille" id="grille"></div>
-    <p class="note">Prix indicatifs, calculés au poids : <span id="gramme"></span> DH le gramme + façon.</p>
+    <p class="centre"><button class="btn ligne" id="plus">Voir plus de modèles</button></p>
   </section>
 
-  <section id="infos">
-    <h2>Gravure, écrin, livraison et échange</h2>
+  <section id="vendre" class="carte">
+    <h2>Vendez-nous votre or</h2>
+    <p class="centre">Remplissez ce formulaire : le message s'ouvre dans WhatsApp, ajoutez-y vos photos. L'offre dépend de la pesée et du contrôle du titre.</p>
+    <form id="formVente">
+      <label>Votre nom <input name="nom" required></label>
+      <label>Ville <input name="ville" required></label>
+      <label>Objet <input name="objet" required placeholder="bracelet, bague, pièce…"></label>
+      <label>Poids approximatif (g) <input name="poids" type="number" min="0.1" step="0.1"></label>
+      <label>Titre <select name="titre"><option>18 carats</option><option>21 carats</option><option>22 carats</option><option>24 carats</option><option>Je ne sais pas</option></select></label>
+      <button class="btn">Envoyer sur WhatsApp</button>
+    </form>
+  </section>
+
+  <section id="commander-comment">
+    <h2>Comment commander</h2>
     <div class="grille infos">
-      <div class="carte"><h3>Gravure</h3><p>Un prénom ou une date, à préciser lors de la commande.</p></div>
-      <div class="carte"><h3>Écrin</h3><p>Chaque bijou part dans un coffret, avec un mot sur demande.</p></div>
-      <div class="carte"><h3>Livraison</h3><p><span data-shop="livraison"></span>. Vous payez à la réception.</p></div>
-      <div class="carte"><h3>Échange</h3><p><span data-shop="echange"></span>.</p></div>
+      <div class="carte"><h3>1. Choisissez</h3><p>Ajoutez vos modèles au panier.</p></div>
+      <div class="carte"><h3>2. Envoyez</h3><p>Indiquez votre nom et votre ville, puis envoyez la commande sur WhatsApp.</p></div>
+      <div class="carte"><h3>3. Confirmez</h3><p>Nous confirmons sur WhatsApp le prix, la disponibilité, la livraison et le paiement.</p></div>
     </div>
-  </section>
-
-  <section class="carte">
-    <h2>Visitez la boutique</h2>
-    <p><span data-shop="adresse"></span><br><span data-shop="horaires"></span></p>
-    <p><a class="btn" data-wa="Bonjour, j'ai une question sur vos bijoux.">Écrire sur WhatsApp</a></p>
   </section>
 
   <section id="faq">
     <h2>Questions fréquentes</h2>
-    <details><summary>Quel bijou offrir quand on hésite ?</summary><p>Un collier ou des boucles d'oreilles : pas de taille à connaître.</p></details>
+    <details><summary>Quel est le prix d'un bracelet ?</summary><p>Il dépend du poids et du cours de l'or : il vous est communiqué sur WhatsApp avant toute confirmation.</p></details>
+    <details><summary>Ma commande est-elle définitive dès l'envoi ?</summary><p>Non. Elle l'est seulement après votre accord sur WhatsApp sur le prix et la livraison.</p></details>
     <details><summary>L'or 18 carats, c'est quoi ?</summary><p>Un alliage contenant 750 ‰ d'or pur. Vérifiez la présence du poinçon.</p></details>
-    <details><summary>Comment commander ?</summary><p>Ajoutez au panier puis envoyez la commande sur WhatsApp. Elle est confirmée par message.</p></details>
-    <details><summary>Comment payer ?</summary><p>En espèces, à la livraison ou en boutique.</p></details>
   </section>
 </main>
 
 <footer>
   <strong data-shop="nom"></strong>
-  <p><span data-shop="adresse"></span> · <span data-shop="horaires"></span></p>
+  <p>WhatsApp : <span data-shop="telephone"></span></p>
+  <p><span data-shop="adresse"></span> <span data-shop="horaires"></span></p>
   <p>© <span id="annee"></span></p>
 </footer>
 
@@ -114,10 +86,14 @@
 <dialog id="panier">
   <h2>Votre panier</h2>
   <ul id="lignes"></ul>
-  <p id="total"></p>
-  <label>Gravure (facultatif) <input id="gravure" maxlength="30"></label>
-  <p><a class="btn" id="commander">Commander sur WhatsApp</a>
-     <button class="btn ligne" id="fermer">Continuer mes achats</button></p>
+  <form id="formCommande">
+    <label>Nom complet <input name="nom" required autocomplete="name"></label>
+    <label>Ville <input name="ville" required autocomplete="address-level2"></label>
+    <label>Adresse <input name="adresse" autocomplete="street-address"></label>
+    <label>Remarque (taille, gravure…) <input name="remarque" maxlength="100"></label>
+    <button class="btn" id="commander">Confirmer sur WhatsApp</button>
+  </form>
+  <button class="btn ligne" id="fermer">Continuer mes achats</button>
 </dialog>
 
 <dialog id="fiche">
@@ -126,6 +102,7 @@
 </dialog>
 
 <script src="config.js"></script>
+<script src="produits.js"></script>
 <script src="app.js"></script>
 <script src="effets.js"></script>
 </body>

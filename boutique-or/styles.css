@@ -75,3 +75,13 @@ dialog li button{border:0;background:none;color:#e58a7a;cursor:pointer;font:inhe
  header{position:static}section{margin:64px 0}.hero{margin:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.recherche{max-width:520px;margin:0 auto 16px}.recherche input{width:100%}
+.centre{text-align:center}
+.produit h3{font-size:1.25rem}
+.visuel{aspect-ratio:1;background:#fff}
+.grand{background:#fff}
+#lignes img{width:56px;height:56px;object-fit:cover}#lignes li{align-items:center}#lignes li span{flex:1}
+#formCommande{margin:16px 0 8px}#formCommande label{flex-basis:180px}
+#panier{width:min(560px,94vw)}
+[hidden]{display:none!important}
+@media(max-width:560px){#collection .grille{grid-template-columns:1fr 1fr;gap:10px}.produit h3{font-size:1.05rem}.produit .btn{padding:10px 8px;font-size:.68rem;letter-spacing:.06em}.produit .prix{font-size:1.15rem}}

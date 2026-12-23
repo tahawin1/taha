@@ -1,4 +1,0 @@
-Déposez ici vos photos (.jpg ou .webp), idéalement verticales (4:5), environ 1200 × 1500 px, moins de 500 Ko.
-Noms simples, sans espaces ni accents : bague-zellige-1.jpg, bague-zellige-2.jpg, accueil.jpg
-Puis, dans config.js, sur la ligne du bijou :  photos: ["photos/bague-zellige-1.jpg", "photos/bague-zellige-2.jpg"]
-Photo d'accueil :  photoAccueil: "photos/accueil.jpg"

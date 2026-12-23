@@ -98,7 +98,7 @@
   if (!calme) {
     const obs = new IntersectionObserver(liste => liste.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("vu"); obs.unobserve(e.target); }
-    }), { threshold: .08 });
+    }), { threshold: 0 });
     document.querySelectorAll("main > section:not(.hero)").forEach(s => { s.classList.add("apparait"); obs.observe(s); });
   }
 })();
