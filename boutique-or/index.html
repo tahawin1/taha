@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide cadeau – Bijoux en or 18 carats</title>
 <meta name="description" content="Trouvez le bijou en or à offrir, par destinataire et par budget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,10 +26,25 @@
 
 <main id="contenu">
   <section class="hero">
-    <p class="surtitre">Guide cadeau</p>
-    <h1>Offrez de l'or,<br>offrez un souvenir qui reste</h1>
-    <p>Bijoux en or 18 carats (750/1000), à choisir selon la personne et votre budget.</p>
-    <p><a class="btn" href="#quiz">Trouver mon bijou</a> <a class="btn ligne" href="#collection">Voir la collection</a></p>
+    <div class="hero-texte">
+      <p class="surtitre">Or 18 carats · 750/1000</p>
+      <h1>L'éclat qui<br><em>se transmet</em></h1>
+      <p class="intro">Des bijoux en or à offrir, à porter, à garder. Choisissez selon la personne et votre budget.</p>
+      <p><a class="btn" href="#collection">Découvrir la collection</a> <a class="btn ligne" href="#quiz">Trouver mon bijou</a></p>
+    </div>
+    <div class="scene" id="scene"><canvas id="bague3d" aria-label="Bague en or en rotation" role="img"></canvas></div>
+  </section>
+
+  <div class="defile" aria-hidden="true"><div>
+    <span>Or 18 carats</span><span>Gravure</span><span>Écrin cadeau</span><span>Paiement à la livraison</span>
+    <span>Or 18 carats</span><span>Gravure</span><span>Écrin cadeau</span><span>Paiement à la livraison</span>
+  </div></div>
+
+  <section class="univers" id="univers">
+    <button data-univers="bague"><b>Bagues</b><small>Promesses</small></button>
+    <button data-univers="collier"><b>Colliers</b><small>Lumière</small></button>
+    <button data-univers="bracelet"><b>Bracelets</b><small>Héritage</small></button>
+    <button data-univers="boucles"><b>Boucles</b><small>Élégance</small></button>
   </section>
 
   <section id="quiz" class="carte">
@@ -103,7 +120,13 @@
      <button class="btn ligne" id="fermer">Continuer mes achats</button></p>
 </dialog>
 
+<dialog id="fiche">
+  <button class="croix" id="fermerFiche" aria-label="Fermer">×</button>
+  <div class="fiche-contenu" id="ficheContenu"></div>
+</dialog>
+
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="effets.js"></script>
 </body>
 </html>

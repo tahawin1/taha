@@ -6,9 +6,12 @@ const SHOP = {
   horaires: "Lundi – samedi, 10h – 19h",
   livraison: "24 à 48 h partout au Maroc",
   echange: "Échange sous 7 jours",
+  photoAccueil: "",                    // ex. "photos/accueil.jpg" (sinon bague 3D)
   prixGramme: 1100                     // DH par gramme d'or 18 carats (exemple, pas un cours réel)
 };
 
+// PHOTOS : copiez vos images dans le dossier "photos" puis ajoutez au produit
+// photos: ["photos/bague-1.jpg", "photos/bague-2.jpg"]   (la 1re est la photo principale)
 // prix = poids (g) × prixGramme + façon (DH)
 // pour : elle | maman | amie | lui      type : bague | collier | bracelet | boucles
 const PRODUITS = [
