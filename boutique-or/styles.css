@@ -78,7 +78,7 @@ dialog li button{border:0;background:none;color:#e58a7a;cursor:pointer;font:inhe
 .recherche{max-width:520px;margin:0 auto 16px}.recherche input{width:100%}
 .centre{text-align:center}
 .produit h3{font-size:1.25rem}
-.visuel{aspect-ratio:1;background:#fff}
+.visuel{aspect-ratio:1;background:transparent}
 .grand{background:#fff}
 #lignes img{width:56px;height:56px;object-fit:cover}#lignes li{align-items:center}#lignes li span{flex:1}
 #formCommande{margin:16px 0 8px}#formCommande label{flex-basis:180px}
